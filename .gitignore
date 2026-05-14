@@ -1,0 +1,11 @@
+# Project place file
+/LuauTaskScheduler.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+# rojo files
+aftman.toml
+default.project.json
+sourcemap.json
