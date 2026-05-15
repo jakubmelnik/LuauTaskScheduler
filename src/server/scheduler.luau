@@ -19,8 +19,21 @@ export type Queue<T> = typeof(setmetatable(
     Queue
 ))
 
+type TaskMetrics = {
+    totalProcessed : number,
+    lastFrameProcessed : number,
+    activeBacklog : number,
+    budgetUtilization : number,
+    errorCount : number,
+    averageTaskTime : number,
+    maxWaitTime : number,
+    budgetOverrunCount : number,
+    priorityDistribution : {[number] : number},
+    peakUtilization : number,
+}
+
 type Scheduler = {
-    addTask: (task: () -> (), priority: number?) -> (),
+    addTask: (task : () -> (), priority : number?) -> (),
     Update: () -> ()
 }
 
@@ -41,7 +54,7 @@ function Queue.isEmpty<T>(self : Queue<T>)
 end
 
 --- Adds an item to the end of the queue.
-function Queue.enqueue<T>(self: Queue<T>, value: T)
+function Queue.enqueue<T>(self : Queue<T>, value : T)
     local last = self._last + 1
     self._last = last
     self._queue[last] = value
@@ -50,7 +63,7 @@ end
 
 --- Removes and returns the first item in the queue.
 -- @throws Error if the queue is empty.
-function Queue.dequeue<T>(self: Queue<T>) : T
+function Queue.dequeue<T>(self : Queue<T>) : T
     if self:isEmpty() then
         error("Cannot dequeue: the queue is empty.")
     end   
@@ -72,7 +85,7 @@ local schedulerQueue = {[1] = Queue.new(), [2] = Queue.new(), [3] = Queue.new()}
 --- Adds a task to the scheduler.
 -- @param task The function to be executed.
 -- @param priority Optional priority (1-3). Defaults to 3 (Background).
-function scheduler.addTask(task: () -> (), priority:number?) 
+function scheduler.addTask(task : () -> (), priority : number?) 
     schedulerQueue[priority or 3]:enqueue(task)
 end
 
